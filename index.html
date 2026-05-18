@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sveland Djurförsäkringar – Djurens försäkringsbolag sedan 1911</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-900: #0d2818;
+      --green-800: #1a3d2b;
+      --green-700: #265c40;
+      --green-600: #2d7a52;
+      --green-400: #52b788;
+      --green-200: #b7e4c7;
+      --green-100: #d8f3dc;
+      --green-50:  #f0faf4;
+      --white:     #ffffff;
+      --off-white: #f8faf8;
+      --text-dark: #1a2e22;
+      --text-mid:  #4a6355;
+      --text-light:#7a9485;
+      --earth:     #c8a97a;
+      --earth-light: #f5ede0;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 8px rgba(26,61,43,.08);
+      --shadow-md: 0 8px 32px rgba(26,61,43,.12);
+      --shadow-lg: 0 20px 60px rgba(26,61,43,.16);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Utility ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--green-600);
+      background: var(--green-100);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: .95rem;
+      font-weight: 600;
+      border-radius: 100px;
+      padding: 14px 28px;
+      cursor: pointer;
+      border: none;
+      transition: all .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--green-800);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--green-700);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green-800);
+      border: 2px solid var(--green-800);
+    }
+    .btn-outline:hover {
+      background: var(--green-50);
+      transform: translateY(-1px);
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26,61,43,.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-text strong {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-800);
+      letter-spacing: -.01em;
+    }
+    .logo-text span {
+      font-size: .68rem;
+      font-weight: 400;
+      color: var(--text-light);
+      letter-spacing: .03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green-800); }
+
+    .nav-cta {
+      background: var(--green-800);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: .85rem !important;
+    }
+    .nav-cta:hover { background: var(--green-700) !important; color: var(--white) !important; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, var(--green-100) 0%, transparent 70%),
+        linear-gradient(160deg, var(--off-white) 0%, var(--green-50) 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -80px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--green-200) 0%, transparent 70%);
+      opacity: .4;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--green-600);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--green-900);
+      letter-spacing: -.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-700);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 460px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--green-200);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green-800);
+      letter-spacing: -.02em;
+    }
+    .stat-item span {
+      font-size: .8rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 32px;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .hero-animal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .animal-chip {
+      background: var(--green-50);
+      border: 1.5px solid var(--green-200);
+      border-radius: var(--radius-sm);
+      padding: 16px 8px;
+      text-align: center;
+      transition: all .2s;
+    }
+    .animal-chip:hover {
+      background: var(--green-100);
+      border-color: var(--green-400);
+      transform: translateY(-2px);
+    }
+    .animal-chip .animal-emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+    .animal-chip .animal-name { font-size: .78rem; font-weight: 600; color: var(--text-mid); }
+
+    .hero-card-footer {
+      background: var(--green-800);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-footer-icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .hero-card-footer p {
+      font-size: .82rem;
+      color: rgba(255,255,255,.85);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .hero-card-footer strong {
+      font-size: .88rem;
+      color: var(--white);
+      display: block;
+    }
+
+    /* floating badge */
+    .badge-float {
+      position: absolute;
+      top: -16px; right: -16px;
+      background: var(--earth);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .badge-float strong { font-size: 1.1rem; display: block; font-weight: 700; }
+    .badge-float span { font-size: .72rem; font-weight: 500; opacity: .9; }
+
+    /* ── USP Strip ── */
+    .usp-strip {
+      background: var(--green-800);
+      padding: 20px 0;
+    }
+
+    .usp-inner {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .usp-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.9);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+
+    .usp-item svg { flex-shrink: 0; }
+
+    /* ── Why Sveland ── */
+    .why {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+
+    .why-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .why-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--green-900);
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+
+    .why-header p {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(26,61,43,.06);
+      transition: box-shadow .25s, transform .25s;
+    }
+
+    .why-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .why-icon {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-sm);
+      background: var(--green-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .why-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── Products ── */
+    .products {
+      padding: 100px 0;
+    }
+
+    .products-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .products-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--green-900);
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+
+    .products-header p {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      border: 1.5px solid var(--green-200);
+      background: var(--white);
+      transition: all .2s;
+      cursor: default;
+    }
+
+    .product-card:hover {
+      border-color: var(--green-400);
+      background: var(--green-50);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card.featured {
+      background: var(--green-800);
+      border-color: var(--green-800);
+      color: var(--white);
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .product-emoji { font-size: 2.2rem; margin-bottom: 14px; }
+
+    .product-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 8px;
+    }
+
+    .product-card.featured h3 { color: var(--white); font-size: 1.15rem; }
+
+    .product-card p {
+      font-size: .875rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    .product-card.featured p { color: rgba(255,255,255,.8); }
+
+    .product-tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--earth);
+      color: var(--white);
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    /* ── How We Work ── */
+    .how {
+      padding: 100px 0;
+      background: linear-gradient(170deg, var(--green-900) 0%, var(--green-800) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82,183,136,.15) 0%, transparent 70%);
+    }
+
+    .how-header {
+      text-align: center;
+      margin-bottom: 64px;
+      position: relative;
+    }
+
+    .how-header .section-label {
+      background: rgba(255,255,255,.12);
+      color: var(--green-200);
+    }
+
+    .how-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+
+    .how-header p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.7);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .how-step {
+      padding: 40px 32px;
+      background: rgba(255,255,255,.03);
+      transition: background .2s;
+    }
+    .how-step:hover { background: rgba(255,255,255,.07); }
+
+    .step-number {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--green-400);
+      margin-bottom: 16px;
+    }
+
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .how-step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .how-step p {
+      font-size: .875rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.65;
+    }
+
+    /* ── Quote ── */
+    .quote-section {
+      padding: 80px 0;
+      background: var(--earth-light);
+    }
+
+    .quote-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quote-icon { font-size: 3rem; margin-bottom: 20px; opacity: .6; }
+
+    blockquote {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      font-weight: 400;
+      color: var(--green-900);
+      line-height: 1.6;
+      letter-spacing: -.01em;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .quote-source {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      letter-spacing: .03em;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 100px 0;
+    }
+
+    .cta-box {
+      background: var(--green-800);
+      border-radius: var(--radius-lg);
+      padding: 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82,183,136,.2) 0%, transparent 70%);
+    }
+    .cta-box::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82,183,136,.15) 0%, transparent 70%);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .cta-box p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.75);
+      max-width: 460px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--green-800);
+    }
+    .btn-white:hover {
+      background: var(--green-50);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.4);
+    }
+    .btn-outline-white:hover {
+      border-color: rgba(255,255,255,.8);
+      background: rgba(255,255,255,.07);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--green-900);
+      color: rgba(255,255,255,.75);
+      padding: 60px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo-text strong { color: var(--white); }
+    .footer-brand .logo-text span { color: rgba(255,255,255,.4); }
+
+    .footer-brand p {
+      font-size: .875rem;
+      color: rgba(255,255,255,.55);
+      margin-top: 16px;
+      line-height: 1.65;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      font-size: .875rem;
+      color: rgba(255,255,255,.65);
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: .8rem;
+      color: rgba(255,255,255,.35);
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 8px;
+    }
+
+    .footer-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.07);
+      color: rgba(255,255,255,.5);
+      padding: 4px 10px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .product-card.featured { grid-column: span 2; }
+      .how-steps { grid-template-columns: 1fr; gap: 1px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .cta-box { padding: 40px 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .products-grid { grid-template-columns: 1fr; }
+      .product-card.featured { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+      .usp-inner { flex-direction: column; align-items: center; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <!-- Hjärtlogotyp med djursiluetter -->
+        <svg class="logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 33C19 33 4 24.5 4 13.5C4 9.36 7.36 6 11.5 6C14.24 6 16.65 7.48 18 9.72C19.35 7.48 21.76 6 24.5 6C28.64 6 32 9.36 32 13.5C32 24.5 19 33 19 33Z" fill="#1a3d2b"/>
+          <!-- hund -->
+          <ellipse cx="12" cy="20" rx="2.5" ry="1.6" fill="white" opacity=".85"/>
+          <circle cx="12" cy="17.5" r="1.4" fill="white" opacity=".85"/>
+          <path d="M10.5 17 Q10 15.5 11 15.5" stroke="white" stroke-width=".7" fill="none" opacity=".85"/>
+          <path d="M13.5 17 Q14 15.5 13 15.5" stroke="white" stroke-width=".7" fill="none" opacity=".85"/>
+          <!-- katt -->
+          <ellipse cx="19" cy="21" rx="2" ry="1.4" fill="white" opacity=".85"/>
+          <circle cx="19" cy="18.7" r="1.3" fill="white" opacity=".85"/>
+          <path d="M17.8 18.2 L17 17 M20.2 18.2 L21 17" stroke="white" stroke-width=".7" fill="none" opacity=".85"/>
+          <!-- häst -->
+          <ellipse cx="26" cy="20.5" rx="2.5" ry="1.5" fill="white" opacity=".85"/>
+          <rect x="25" y="17.2" width="2" height="2.8" rx=".6" fill="white" opacity=".85"/>
+          <path d="M25.5 17.2 Q25 15.5 26 15" stroke="white" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".85"/>
+        </svg>
+        <div class="logo-text">
+          <strong>Sveland</strong>
+          <span>Djurförsäkringar</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#produkter">Försäkringar</a></li>
+        <li><a href="#om-oss">Om oss</a></li>
+        <li><a href="#hur-vi-jobbar">Hur vi jobbar</a></li>
+        <li><a href="#kontakt" class="nav-cta">Kom igång</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#2d7a52" opacity=".25"/><circle cx="7" cy="7" r="3" fill="#2d7a52"/></svg>
+          Kundägt sedan 1911
+        </div>
+
+        <h1>Din tryggaste vän<br/>förtjänar den <em>bästa tryggheten</em></h1>
+
+        <p>Du vet vilken plats din hund, katt eller häst har i familjen. Vi har hjälpt djurägare i Sverige att skydda den relationen i över hundra år – med expertkunskap, omtanke och ett hjärta på rätt ställe.</p>
+
+        <div class="hero-actions">
+          <a href="#produkter" class="btn btn-primary">Se våra försäkringar →</a>
+          <a href="#om-oss" class="btn btn-outline">Läs mer om oss</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>1911</strong>
+            <span>Grundades</span>
+          </div>
+          <div class="stat-item">
+            <strong>~80%</strong>
+            <span>Återbetalas till kunder</span>
+          </div>
+          <div class="stat-item">
+            <strong>100 %</strong>
+            <span>Djurexperter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="badge-float">
+            <strong>Nr 1</strong>
+            <span>i djurexpertis</span>
+          </div>
+
+          <p style="font-size:.8rem;font-weight:600;color:var(--text-light);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">Vi försäkrar dina fyrbenta vänner</p>
+
+          <div class="hero-animal-grid">
+            <div class="animal-chip">
+              <span class="animal-emoji">🐕</span>
+              <span class="animal-name">Hund</span>
+            </div>
+            <div class="animal-chip">
+              <span class="animal-emoji">🐈</span>
+              <span class="animal-name">Katt</span>
+            </div>
+            <div class="animal-chip">
+              <span class="animal-emoji">🐴</span>
+              <span class="animal-name">Häst</span>
+            </div>
+            <div class="animal-chip">
+              <span class="animal-emoji">🐇</span>
+              <span class="animal-name">Smådjur</span>
+            </div>
+            <div class="animal-chip">
+              <span class="animal-emoji">🌱</span>
+              <span class="animal-name">Uppfödare</span>
+            </div>
+            <div class="animal-chip">
+              <span class="animal-emoji">📞</span>
+              <span class="animal-name">Vårdguide</span>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <div class="card-footer-icon">📲</div>
+            <div>
+              <strong>Svelands Vårdguide</strong>
+              <p>Veterinärrådgivning dygnet runt – ingår i alla försäkringar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ USP STRIP ══════════════════ -->
+<div class="usp-strip">
+  <div class="container">
+    <div class="usp-inner">
+      <div class="usp-item">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.2 4.5L16 6.4l-3.5 3.4.8 4.8L9 12.2l-4.3 2.4.8-4.8L2 6.4l4.8-.9L9 1z" fill="rgba(255,255,255,.6)"/></svg>
+        Kundägt bolag – ingen extern vinst
+      </div>
+      <div class="usp-item">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        All personal utbildad inom djur och veterinärmedicin
+      </div>
+      <div class="usp-item">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C5.1 2 2 5.1 2 9s3.1 7 7 7 7-3.1 7-7-3.1-7-7-7zm0 2v5l3.5 2" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Veterinärrådgivning dygnet runt, 365 dagar om året
+      </div>
+      <div class="usp-item">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.6 3.2 3.5.5-2.5 2.5.6 3.5L9 10.2l-3.2 1.5.6-3.5L4 5.7l3.5-.5L9 2z" fill="rgba(255,255,255,.6)"/></svg>
+        Över 100 år av erfarenhet
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════ WHY SVELAND ══════════════════ -->
+<section class="why" id="om-oss">
+  <div class="container">
+    <div class="why-header">
+      <span class="section-label">Varför Sveland?</span>
+      <h2>Vi är inte vilket försäkringsbolag som helst</h2>
+      <p>Sveland grundades av djurälskare, för djurälskare. Det genomsyrar allt vi gör – från hur vi hanterar skador till hur vi pratar med dig.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h3>Kundägt sedan 1911</h3>
+        <p>Sveland ägs av sina kunder – inte av riskkapitalister eller externa ägare. Det betyder att ingen vinst plockas ut. Istället återbetalas ungefär 80 % av premieintäkterna tillbaka till dig som skadeersättning.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">🎓</div>
+        <h3>Djurexpertis på riktigt</h3>
+        <p>Alla som jobbar hos oss är utbildade inom djur och veterinärmedicin. Vi är ett renodlat djurförsäkringsbolag – inte ett generalistbolag som råkar sälja djurförsäkringar på sidan om.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">💚</div>
+        <h3>Service med hjärta</h3>
+        <p>Vi förstår vad ditt djur betyder för dig. Vår roll är inte att administrera skador utan att vara en pålitlig partner för ditt djurs hela liv – alltid med omtanke och utan krångel.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">📅</div>
+        <h3>Mer än hundra år av trygghet</h3>
+        <p>Sedan 1911 har vi stöttat svenska djurägare. Det är ett arv vi är stolta över och ett löfte vi tar på fullaste allvar – varje dag, för varje djur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ PRODUCTS ══════════════════ -->
+<section class="products" id="produkter">
+  <div class="container">
+    <div class="products-header">
+      <span class="section-label">Försäkringar</span>
+      <h2>Skydd för alla dina fyrbenta vänner</h2>
+      <p>Oavsett om du har hund, katt, häst eller gnagare – vi har en försäkring som passar just er.</p>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-emoji">🐕</div>
+        <h3>Hundförsäkring</h3>
+        <p>Heltäckande skydd för din bästa vän – veterinärvård, olycksfall och allt däremellan.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-emoji">🐈</div>
+        <h3>Kattförsäkring</h3>
+        <p>Sjuk- och olycksfallsförsäkring för din katt, med trygg tillgång till experthjälp.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-emoji">🐴</div>
+        <h3>Hästförsäkring</h3>
+        <p>Liv-, veterinär- och olycksfallsförsäkring anpassad för häst och ryttare.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-emoji">🐇</div>
+        <h3>Smådjursförsäkring</h3>
+        <p>För dig med marsvin, kanin, reptil eller annat litet sällskapsdjur som förtjänar trygghet.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-emoji">🌱</div>
+        <h3>Uppfödareförsäkring</h3>
+        <p>Anpassat skydd för dig som föder upp djur – ett specialiserat alternativ som förstår ditt behov.</p>
+      </div>
+
+      <div class="product-card featured">
+        <div>
+          <div class="product-emoji">📲</div>
+        </div>
+        <div>
+          <span class="product-tag">Ingår i alla försäkringar</span>
+          <h3>Svelands Vårdguide</h3>
+          <p>Gratis sjukvårdsrådgivning via telefon eller video – dygnet runt, varje dag om året. Utbildade djursjukskötare och veterinärer finns alltid till hands, så du aldrig behöver vara osäker på om ditt djur mår bra.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ HOW WE WORK ══════════════════ -->
+<section class="how" id="hur-vi-jobbar">
+  <div class="container">
+    <div class="how-header">
+      <span class="section-label">Hur vi jobbar</span>
+      <h2>Din trygghet är vår prioritet – alltid</h2>
+      <p>Från det ögonblick du väljer Sveland till den dag vi hjälper dig genom det svåra – vi finns här för dig och ditt djur.</p>
+    </div>
+
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-number">01</div>
+        <div class="step-icon">❤️</div>
+        <h3>Känslan först</h3>
+        <p>Vi börjar alltid med att förstå relationen du har till ditt djur. Du är inte ett kundnummer – din hund, katt eller häst är en familjemedlem, och det behandlar vi dem som.</p>
+      </div>
+
+      <div class="how-step">
+        <div class="step-number">02</div>
+        <div class="step-icon">🛡️</div>
+        <h3>Trygghet när det gäller</h3>
+        <p>Är ditt djur sjukt eller skadat behöver du inte oroa dig för försäkringskrångel. Vårdguiden finns alltid tillgänglig, och vår skadehantering är enkel, snabb och mänsklig.</p>
+      </div>
+
+      <div class="how-step">
+        <div class="step-number">03</div>
+        <div class="step-icon">📋</div>
+        <h3>Fakta och klarhet</h3>
+        <p>Vi förklarar vad som gäller i din försäkring på ett sätt du förstår. Inga dolda undantag, ingen jargong – bara tydliga villkor och ärlig kommunikation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ QUOTE ══════════════════ -->
+<section class="quote-section">
+  <div class="container">
+    <div class="quote-inner">
+      <div class="quote-icon">🌿</div>
+      <blockquote>
+        "Din hund är din bästa vän. Vi ser till att ni har varandra länge."
+      </blockquote>
+      <p class="quote-source">Sveland Djurförsäkringar – Kundägt sedan 1911</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<section class="cta-section" id="kontakt">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ge ditt djur den trygghet det förtjänar</h2>
+      <p>Ta det första steget mot ett liv med mindre oro och mer glädje – för dig och din fyrbenta vän.</p>
+      <div class="cta-actions">
+        <a href="#produkter" class="btn btn-white">Se alla försäkringar →</a>
+        <a href="tel:0771111111" class="btn btn-outline-white">Ring oss</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <svg class="logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 33C19 33 4 24.5 4 13.5C4 9.36 7.36 6 11.5 6C14.24 6 16.65 7.48 18 9.72C19.35 7.48 21.76 6 24.5 6C28.64 6 32 9.36 32 13.5C32 24.5 19 33 19 33Z" fill="rgba(255,255,255,.2)"/>
+            <ellipse cx="12" cy="20" rx="2.5" ry="1.6" fill="white" opacity=".7"/>
+            <circle cx="12" cy="17.5" r="1.4" fill="white" opacity=".7"/>
+            <path d="M10.5 17 Q10 15.5 11 15.5" stroke="white" stroke-width=".7" fill="none" opacity=".7"/>
+            <path d="M13.5 17 Q14 15.5 13 15.5" stroke="white" stroke-width=".7" fill="none" opacity=".7"/>
+            <ellipse cx="19" cy="21" rx="2" ry="1.4" fill="white" opacity=".7"/>
+            <circle cx="19" cy="18.7" r="1.3" fill="white" opacity=".7"/>
+            <path d="M17.8 18.2 L17 17 M20.2 18.2 L21 17" stroke="white" stroke-width=".7" fill="none" opacity=".7"/>
+            <ellipse cx="26" cy="20.5" rx="2.5" ry="1.5" fill="white" opacity=".7"/>
+            <rect x="25" y="17.2" width="2" height="2.8" rx=".6" fill="white" opacity=".7"/>
+            <path d="M25.5 17.2 Q25 15.5 26 15" stroke="white" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <div class="logo-text">
+            <strong>Sveland</strong>
+            <span>Djurförsäkringar</span>
+          </div>
+        </a>
+        <p>Kundägt specialistbolag för djurförsäkring. Vi finns här för dig och ditt djur – med expertkunskap och hjärta sedan 1911.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Försäkringar</h4>
+        <ul>
+          <li><a href="#">Hundförsäkring</a></li>
+          <li><a href="#">Kattförsäkring</a></li>
+          <li><a href="#">Hästförsäkring</a></li>
+          <li><a href="#">Smådjursförsäkring</a></li>
+          <li><a href="#">Uppfödareförsäkring</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Om oss</h4>
+        <ul>
+          <li><a href="#">Vår historia</a></li>
+          <li><a href="#">Kundägt bolag</a></li>
+          <li><a href="#">Vårdguiden</a></li>
+          <li><a href="#">Jobba hos oss</a></li>
+          <li><a href="#">Pressrum</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="#">Kundservice</a></li>
+          <li><a href="#">Anmäl skada</a></li>
+          <li><a href="#">Svelands Vårdguide</a></li>
+          <li><a href="#">Vanliga frågor</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Sveland Djurförsäkringar · Kundägt sedan 1911 · Alla rättigheter förbehållna</p>
+      <div class="footer-badges">
+        <span class="footer-badge">Kundägt</span>
+        <span class="footer-badge">Sedan 1911</span>
+        <span class="footer-badge">Djurexperter</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
